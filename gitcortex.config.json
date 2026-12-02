@@ -1,0 +1,14 @@
+{
+  "repos": [
+    "sassni/AI-Nutrition-Planner",
+    "sassni/saltbush-cash-for-cars",
+    "sassni/sasni",
+    "sassni/gitcortex"
+  ],
+  "staleDays": 14,
+  "digest": {
+    "repo": "sassni/gitcortex",
+    "title": "GitCortex Triage Digest",
+    "pin": true
+  }
+}

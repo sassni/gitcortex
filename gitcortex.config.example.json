@@ -1,0 +1,15 @@
+{
+  "repos": ["your-username/your-test-repo"],
+  "staleDays": 14,
+  "staleLabel": "stale",
+  "exemptLabels": ["pinned", "security", "keep-open"],
+  "comment": true,
+  "priorityPattern": "priority|p0|p1|critical|urgent",
+  "publishPrivate": false,
+  "checkOutdatedDeps": true,
+  "digest": {
+    "repo": "your-username/gitcortex",
+    "title": "GitCortex Triage Digest",
+    "pin": true
+  }
+}

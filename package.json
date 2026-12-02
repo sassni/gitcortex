@@ -1,0 +1,36 @@
+{
+  "name": "gitcortex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Automated GitHub issue/PR triage bot and repository intelligence dashboard.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "bot",
+    "web"
+  ],
+  "scripts": {
+    "connect": "tsx bot/src/cli.ts connect",
+    "scan": "tsx bot/src/cli.ts scan",
+    "digest": "tsx bot/src/cli.ts digest",
+    "demo": "tsx bot/src/demo.ts",
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "test": "npm run test -w bot",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.4.6",
+    "globals": "^16.4.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

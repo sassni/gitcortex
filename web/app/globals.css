@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Light = clean white, Apple-style neutrals with a single blue accent.
+ * Dark = the original zinc/violet palette (unchanged).
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-raised: #ffffff;
+  --color-line: #e5e5ea;
+  --color-line-strong: #d2d2d7;
+  --color-fg: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-subtle: #86868b;
+  --color-hover: rgb(0 0 0 / 0.04);
+  --color-track: rgb(0 0 0 / 0.05);
+  --color-accent: #0066cc;
+  --color-accent-solid: #0071e3;
+  --color-accent-soft: rgb(0 113 227 / 0.1);
+
+  --color-good: #248a3d;
+  --color-warn: #b25000;
+  --color-info: #0066cc;
+  --color-bad: #d70015;
+  --color-warn-soft: rgb(255 149 0 / 0.14);
+  --color-info-soft: rgb(0 113 227 / 0.1);
+  --color-bad-soft: rgb(255 59 48 / 0.1);
+  --color-good-soft: rgb(52 199 89 / 0.14);
+}
+
+.dark {
+  --color-canvas: #09090b;
+  --color-surface: rgb(24 24 27 / 0.6);
+  --color-raised: #18181b;
+  --color-line: #27272a;
+  --color-line-strong: #3f3f46;
+  --color-fg: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-subtle: #71717a;
+  --color-hover: rgb(255 255 255 / 0.05);
+  --color-track: rgb(255 255 255 / 0.06);
+  --color-accent: #c4b5fd;
+  --color-accent-solid: #7c3aed;
+  --color-accent-soft: rgb(139 92 246 / 0.15);
+
+  --color-good: #34d399;
+  --color-warn: #fbbf24;
+  --color-info: #38bdf8;
+  --color-bad: #fb7185;
+  --color-warn-soft: rgb(245 158 11 / 0.1);
+  --color-info-soft: rgb(14 165 233 / 0.1);
+  --color-bad-soft: rgb(244 63 94 / 0.1);
+  --color-good-soft: rgb(16 185 129 / 0.12);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas text-fg antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-solid;
+  }
+}
+
+@layer components {
+  /* Light: soft grey tile on white, no border (Apple). Dark: bordered zinc card (original). */
+  .card {
+    @apply rounded-[18px] border border-transparent bg-surface dark:border-line dark:shadow-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .chip-neutral {
+    @apply bg-raised text-fg dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-300;
+  }
+  .chip-warn {
+    @apply bg-warn-soft text-warn dark:border-amber-500/30 dark:text-amber-300;
+  }
+  .chip-info {
+    @apply bg-info-soft text-info dark:border-sky-500/30 dark:text-sky-300;
+  }
+  .chip-bad {
+    @apply bg-bad-soft text-bad dark:border-rose-500/30 dark:text-rose-300;
+  }
+  .chip-muted {
+    @apply bg-track text-muted dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400;
+  }
+  .input {
+    @apply h-10 rounded-xl border border-line bg-raised px-3 text-sm text-fg placeholder:text-subtle dark:border-zinc-700 dark:bg-zinc-900;
+  }
+  .link {
+    @apply font-medium text-accent hover:underline;
+  }
+  /* Translucent glass bar, like apple.com */
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl backdrop-saturate-150 dark:bg-zinc-950/80;
+  }
+}
