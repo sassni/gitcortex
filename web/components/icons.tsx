@@ -110,50 +110,19 @@ export const GitHubMark = (p: P) => (
 );
 
 /**
- * GitCortex mark (original artwork): a cat head split down the middle - one half organic,
- * one half AI circuitry with a neural-node eye - on a round GitHub-dark badge.
+ * GitCortex mark: a geometric "G" - an open ring around a solid core, joined by a crossbar.
+ * Drawn in currentColor so it follows the light and dark themes.
  */
-const HEAD =
-  "M32 51 C22 51 13.5 45.5 13.5 36 L13.5 27.5 C13.5 24.5 14.3 21.8 15.6 19.6 L17.5 11.5 L26 18.8 C28 18.3 30 18 32 18 C34 18 36 18.3 38 18.8 L46.5 11.5 L48.4 19.6 C49.7 21.8 50.5 24.5 50.5 27.5 L50.5 36 C50.5 45.5 42 51 32 51 Z";
+const LOGO_PATHS = {
+  ring: "M488.05 98.55A276 276 0 1 0 488.05 513.45L422.79 448.19A184 184 0 1 1 422.79 163.81Z",
+  tail: "M577.79 258A276 276 0 0 1 513.45 488.05L448.19 422.79A184 184 0 0 0 483.63 258Z",
+};
 
 export const Logo = ({ size = 28 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden className="shrink-0">
-    <defs>
-      <linearGradient id="gcx-tile" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#2d333b" />
-        <stop offset="1" stopColor="#0d1117" />
-      </linearGradient>
-      <linearGradient id="gcx-ai" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#a78bfa" />
-        <stop offset="1" stopColor="#2dd4bf" />
-      </linearGradient>
-      <clipPath id="gcx-left">
-        <rect x="0" y="0" width="32" height="64" />
-      </clipPath>
-      <clipPath id="gcx-right">
-        <rect x="32" y="0" width="32" height="64" />
-      </clipPath>
-    </defs>
-    <circle cx="32" cy="32" r="31" fill="url(#gcx-tile)" stroke="rgb(255 255 255 / 0.12)" strokeWidth="2" />
-    {/* organic half */}
-    <path d={HEAD} fill="#fff" clipPath="url(#gcx-left)" />
-    <ellipse cx="24.5" cy="32.5" rx="2.4" ry="3.3" fill="#0d1117" />
-    <path d="M29.6 40.2 L32 42 V40.4 Z" fill="#0d1117" />
-    {/* AI half */}
-    <path d={HEAD} fill="none" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" clipPath="url(#gcx-right)" />
-    <g fill="none" stroke="url(#gcx-ai)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M32 25 H37 L40 22" />
-      <path d="M32 46 H37.5 L41 42.5" />
-      <path d="M43.4 33 H46.5" />
-    </g>
-    <g fill="url(#gcx-ai)">
-      <circle cx="40.6" cy="21.4" r="1.6" />
-      <circle cx="41.6" cy="41.9" r="1.6" />
-      <circle cx="47.5" cy="33" r="1.3" />
-    </g>
-    <circle cx="39.5" cy="32.5" r="5.2" fill="url(#gcx-ai)" opacity="0.28" />
-    <circle cx="39.5" cy="32.5" r="3.1" fill="url(#gcx-ai)" />
-    <circle cx="39.5" cy="32.5" r="1" fill="#fff" />
-    <path d="M34.4 40.2 L32 42 V40.4 Z" fill="url(#gcx-ai)" />
+  <svg width={size} height={size} viewBox="26 26 560 560" fill="currentColor" aria-hidden className="shrink-0">
+    <path d={LOGO_PATHS.ring} />
+    <path d={LOGO_PATHS.tail} />
+    <rect x="380" y="258" width="112" height="94" />
+    <circle cx="306" cy="306" r="112" />
   </svg>
 );

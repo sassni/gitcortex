@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   devIndicators: false,
+  agentRules: false,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   turbopack: { root: path.join(__dirname, "..") },
 };
